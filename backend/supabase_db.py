@@ -17,9 +17,9 @@ import numpy as np
 from langchain_openai import OpenAIEmbeddings
 
 logger = logging.getLogger(__name__)
-
+# https://bullbuypcoxanscxevrq.supabase.co
 # Configuration
-SUPABASE_URL = "https://udodfabokrxcfnskailb.supabase.co"
+SUPABASE_URL = "https://bullbuypcoxanscxevrq.supabase.co"
 SUPABASE_KEY = "YOUR_TOKEN"
 
 @dataclass
@@ -655,11 +655,14 @@ class SimpleVectorDB:
             'timestamp': datetime.now().isoformat()
         }
         if error_message:
-            return_payload['error'] = error_message
             return {
-                'status': 'unhealthy', 'error': str(e), 'timestamp': datetime.now().isoformat()
+                'status': 'unhealthy',
+                'error': error_message,
+                'timestamp': datetime.now().isoformat()
             }
+
         return return_payload
+
 
     def _cosine_similarity(self, a: List[float], b: List[float]) -> float:
         """Calculate cosine similarity between two vectors"""
